@@ -1,0 +1,12 @@
+Options -Indexes
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteRule ^(config|middleware|controllers|models|services|helpers|storage)(/|$) - [F,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]
+Header always set X-Content-Type-Options "nosniff"
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always set Referrer-Policy "no-referrer"
+SetEnv MXPAY_API_KEY "7EB404D1-4F46BE59-2B1D904B-CCBA28FD-523DCDEC-6C2ED502"
+SetEnv MXPAY_PAYOUT_CALLBACK_SECRET "a3f8c21d9b7e4a6f2c8d1e5b7a9f3c6d8e2b4a1f5c7d9e0b"

@@ -1,0 +1,56 @@
+<?php
+return [
+  'POST /admin/auth/login' => fn() => admin_login(),
+  'POST /admin/auth/refresh' => fn() => auth_refresh('admin'),
+  'POST /admin/auth/logout' => fn() => auth_logout('admin'),
+  'GET /admin/me' => fn() => ok(['admin' => admin_out(require_admin('viewer'))]),
+  'POST /admin/auth/change-password' => fn() => admin_change_password(),
+
+  'GET /admin/overview' => fn() => admin_overview(),
+  'GET /admin/reports' => fn() => admin_reports(),
+  'GET /admin/activity-logs' => fn() => admin_activity_logs(),
+  'GET /admin/settings' => fn() => admin_settings_get(),
+  'PUT /admin/settings' => fn() => admin_settings_update(),
+
+  'GET /admin/users' => fn() => admin_users_list(),
+  'POST /admin/users' => fn() => admin_user_create(),
+  'GET /admin/users/{id}' => fn(array $p) => admin_user_get($p['id'] ?? ''),
+  'PUT /admin/users/{id}' => fn(array $p) => admin_user_update($p['id'] ?? ''),
+  'POST /admin/users/{id}/wallet' => fn(array $p) => admin_user_wallet_adjust($p['id'] ?? ''),
+  'POST /admin/users/{id}/login' => fn(array $p) => admin_user_impersonate($p['id'] ?? ''),
+
+  'GET /admin/plans' => fn() => admin_plans_list(),
+  'POST /admin/plans/image' => fn() => admin_plan_image_upload(),
+  'POST /admin/plans' => fn() => admin_plan_create(),
+  'PUT /admin/plans/{id}' => fn(array $p) => admin_plan_update($p['id'] ?? ''),
+  'DELETE /admin/plans/{id}' => fn(array $p) => admin_plan_delete($p['id'] ?? ''),
+
+  'GET /admin/users/{id}/downline' => fn(array $p) => admin_user_downline($p['id'] ?? ''),
+  'GET /admin/referrals' => fn() => admin_referrals(),
+  'PUT /admin/plan-referrals/{id}' => fn(array $p) => admin_plan_referral_update($p['id'] ?? ''),
+  'GET /admin/missing-commissions' => fn() => admin_missing_commissions(),
+  'POST /admin/missing-commissions/credit' => fn() => admin_missing_commissions_credit(),
+  'POST /admin/invitation-codes' => fn() => admin_invite_create(),
+  'PUT /admin/invitation-codes/{id}' => fn(array $p) => admin_invite_update($p['id'] ?? ''),
+
+  'GET /admin/notifications' => fn() => admin_notifications_list(),
+  'POST /admin/notifications' => fn() => admin_notifications_send(),
+
+  'GET /admin/deposits' => fn() => admin_deposits_list(),
+  'POST /admin/deposits/{id}/fail' => fn(array $p) => admin_deposit_fail($p['id'] ?? ''),
+  'GET /admin/withdrawals' => fn() => admin_withdrawals_list(),
+  'GET /admin/withdrawal-settings' => fn() => admin_withdrawal_settings_get(),
+  'PUT /admin/withdrawal-settings' => fn() => admin_withdrawal_settings_update(),
+  'GET /admin/withdrawals/{id}' => fn(array $p) => admin_withdrawal_detail($p['id'] ?? ''),
+  'POST /admin/withdrawals/{id}/reconcile' => fn(array $p) => admin_withdrawal_reconcile($p['id'] ?? ''),
+  'POST /admin/withdrawals/{id}/approve' => fn(array $p) => admin_withdrawal_approve($p['id'] ?? ''),
+  'POST /admin/withdrawals/{id}/reject' => fn(array $p) => admin_withdrawal_reject($p['id'] ?? ''),
+  'GET /admin/investments' => fn() => admin_investments_list(),
+  'PUT /admin/investments/{id}' => fn(array $p) => admin_investment_update($p['id'] ?? ''),
+  'GET /admin/transactions' => fn() => admin_transactions_list(),
+  'GET /admin/gift-codes' => fn() => admin_gift_codes_list(),
+  'POST /admin/gift-codes' => fn() => admin_gift_code_create(),
+  'PUT /admin/gift-codes/{id}' => fn(array $p) => admin_gift_code_update($p['id'] ?? ''),
+  'DELETE /admin/gift-codes/{id}' => fn(array $p) => admin_gift_code_delete($p['id'] ?? ''),
+];
+
